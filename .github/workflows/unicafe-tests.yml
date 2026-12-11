@@ -1,8 +1,9 @@
+
 name: Unicafe tests
 
 on:
   push:
-    branches: [xmain]
+    branches: [main]
 
 jobs:
   playwright-tests:
@@ -15,25 +16,25 @@ jobs:
           node-version: 24
 
       - name: Install unicafe dependencies
-        working-directory: unicafe
+        working-directory: part6/unicafe
         run: npm ci
 
       - name: Install test dependencies
-        working-directory: unicafe-tests
+        working-directory: part6/unicafe-tests
         run: npm ci
 
       - name: Install Playwright browsers
-        working-directory: unicafe-tests
+        working-directory: part6/unicafe-tests
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        working-directory: unicafe-tests
+        working-directory: part6/unicafe-tests
         run: npx playwright test
 
       - name: Upload Playwright report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: unicafe-tests/playwright-report/
+          name: unicafe-playwright-report
+          path: part6/unicafe-tests/playwright-report/
           retention-days: 14
